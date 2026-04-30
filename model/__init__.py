@@ -1,0 +1,1 @@
+"""Model module for digit recognition."""

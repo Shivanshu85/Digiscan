@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Digit Recognizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>✍️ Handwritten Digit Recognizer</h1>
+            <p class="subtitle">Draw or upload an image of a digit (0-9)</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="draw">Draw</button>
+                <button class="tab-button" data-tab="upload">Upload</button>
+            </div>
+
+            <!-- Draw Tab -->
+            <div id="draw" class="tab-content active">
+                <div class="draw-container">
+                    <div class="canvas-wrapper">
+                        <canvas id="drawingCanvas" width="280" height="280"></canvas>
+                    </div>
+                    
+                    <div class="canvas-controls">
+                        <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
+                        <button id="predictDrawBtn" class="btn btn-primary">🔮 Predict</button>
+                    </div>
+                    
+                    <p class="hint">Draw a digit in the canvas above</p>
+                </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div id="upload" class="tab-content">
+                <div class="upload-container">
+                    <div class="upload-box">
+                        <input 
+                            type="file" 
+                            id="imageInput" 
+                            accept="image/*"
+                            class="file-input"
+                        >
+                        <label for="imageInput" class="upload-label">
+                            <span class="upload-icon">📤</span>
+                            <span>Click to upload or drag image here</span>
+                            <span class="upload-hint">PNG, JPG, GIF, BMP (max 5MB)</span>
+                        </label>
+                    </div>
+                    
+                    <div id="previewContainer" class="preview-container">
+                        <img id="previewImage" alt="Preview" class="preview-image">
+                        <button id="predictUploadBtn" class="btn btn-primary">🔮 Predict</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section">
+                <div class="results-card">
+                    <h2>🎯 Prediction Result</h2>
+                    
+                    <div class="result-display">
+                        <div class="predicted-digit">
+                            <span id="predictedDigit" class="digit-value">?</span>
+                        </div>
+                        <div class="result-details">
+                            <p class="confidence-label">Confidence</p>
+                            <p class="confidence-value">
+                                <span id="confidenceValue">0%</span>
+                            </p>
+                            <div class="confidence-bar">
+                                <div id="confidenceBar" class="confidence-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="probabilities">
+                        <h3>Probability Distribution</h3>
+                        <div id="probabilitiesList" class="probabilities-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Analyzing image...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with FastAPI + CNN | Model: TensorFlow/Keras</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

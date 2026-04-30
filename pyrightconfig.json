@@ -1,0 +1,6 @@
+{
+  "typeCheckingMode": "off",
+  "reportMissingModuleSource": false,
+  "reportMissingImports": false,
+  "pythonVersion": "3.10"
+}
